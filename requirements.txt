@@ -1,0 +1,7 @@
+# Python dependencies for InstagramUnsend
+#
+# After installing, download the Chromium browser Playwright drives:
+#     playwright install chromium
+#
+# Version pinned to the environment this project was developed against.
+playwright==1.61.0

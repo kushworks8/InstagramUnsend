@@ -1,0 +1,37 @@
+# ==============================================================
+# SENSITIVE — never commit
+# ==============================================================
+# Chromium user-data directory containing your logged-in
+# Instagram session (cookies, login data, local storage).
+# Committing this would expose your account. Keep it LOCAL ONLY.
+instagram_session/
+
+# Environment / secrets
+.env
+*.log
+
+# ==============================================================
+# Python
+# ==============================================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ==============================================================
+# OS / editor cruft
+# ==============================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ==============================================================
+# Claude Code tooling / configuration
+# ==============================================================
+.claude/
