@@ -1,17 +1,28 @@
 # InstagramUnsend
 
-A small, human-supervised desktop automation tool that bulk-unsends **your own**
-outgoing messages from a single Instagram Direct Message conversation.
+**Human-supervised Python automation for bulk-unsending your own Instagram DM messages.**
 
-It drives a real Chromium browser via [Playwright](https://playwright.dev/python/),
-reusing your existing logged-in Instagram session so that **no credentials are ever
-stored in or handled by the code**. You stay in control: you open the conversation
-yourself, and the script only ever acts on messages that Instagram itself confirms
-are yours (i.e. messages that expose an **Unsend** option).
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-1.61.0-2EAD33?logo=playwright&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
+InstagramUnsend drives a real Chromium browser via [Playwright](https://playwright.dev/python/)
+to unsend **your own** outgoing messages from a single Instagram Direct Message
+conversation. Instead of handling your Instagram credentials, the script reuses an
+existing logged-in browser session stored in a local persistent Chromium profile — so
+it never asks for or saves your password itself. That profile does contain your
+authenticated Instagram session and must be kept private. You stay in control: you
+open the conversation yourself, and the script only ever acts on messages that
+Instagram itself confirms are yours (i.e. messages that expose an **Unsend** option).
 
 > ⚠️ **Personal / educational tool.** Use it only on your own account and only on
 > conversations you own. Automating Instagram may be contrary to Instagram's Terms
-> of Use — use at your own risk. See [Safety considerations](#safety-considerations).
+> of Use — use at your own risk. See [Safety and privacy](#safety-and-privacy).
+
+<!--
+Demo (optional): add a screenshot or terminal GIF here once available, e.g.
+![Demo](docs/demo.gif)
+-->
 
 ---
 
@@ -26,8 +37,10 @@ are yours (i.e. messages that expose an **Unsend** option).
 
 ## Features
 
-- **No stored credentials.** Authentication is handled entirely by a persistent
-  Chromium profile — the script never sees your password, cookies, or tokens.
+- **No credential handling in code.** The script never asks for or stores your
+  Instagram password. Authentication comes from a local persistent Chromium profile
+  that holds your existing logged-in session — keep that profile private (see
+  [Safety and privacy](#safety-and-privacy)).
 - **Human-in-the-loop safety.** You choose the conversation and confirm twice
   before anything is unsent.
 - **Ownership verification.** Before unsending, the script confirms Instagram is
@@ -38,6 +51,39 @@ are yours (i.e. messages that expose an **Unsend** option).
 - **Bounded execution.** Hard limits on total messages and on consecutive empty
   scans prevent runaway or infinite loops.
 - **Emergency stop.** Press `Ctrl+C` at any time to halt cleanly.
+
+## How it works
+
+The automation runs a single loop driven entirely by what is currently on screen:
+
+1. **Launch.** A persistent Chromium context is started from the local
+   `instagram_session/` profile and navigates to the Direct inbox.
+2. **Manual selection.** You open the target conversation and press ENTER twice to
+   confirm — the script never picks a conversation for you.
+3. **Scan (bottom → top).** The script inspects the visible message elements and
+   filters them by geometry: it ignores the header, the message-input area, and
+   elements that are too small or too large to be a message bubble.
+4. **Identify outgoing messages.** Candidates on the right-hand side of the
+   conversation are treated as *yours* (Instagram right-aligns your own messages).
+5. **Reveal the menu.** The script moves the mouse onto the message to trigger
+   Instagram's hover-only "more options" control and opens the message menu.
+6. **Confirm ownership.** It only proceeds if an **Unsend** action is present. If it
+   is not (e.g. an incoming message), the menu is dismissed and the message skipped —
+   this is the safeguard that prevents touching the other person's messages.
+7. **Unsend.** It clicks **Unsend** and confirms the dialog, then re-scans, because
+   the DOM changes after each removal.
+8. **Adaptive scroll.** When no outgoing message is visible, the script scrolls
+   upward (with a periodic stronger "boost" scroll) to load older messages, stopping
+   after a configurable number of consecutive empty scans.
+
+## Tech stack
+
+- **Language:** Python 3.9+
+- **Browser automation:** [Playwright for Python](https://playwright.dev/python/)
+  (synchronous API)
+- **Browser:** Chromium, bundled and managed by Playwright
+- **Session handling:** Playwright `launch_persistent_context` with a local
+  user-data directory, so an existing logged-in session is reused
 
 ## Requirements
 
@@ -107,7 +153,9 @@ All tunable settings live at the top of `unsend.py`:
 Increasing the delays makes the automation gentler and more reliable at the cost of
 speed. Lowering them speeds things up but increases the chance of missed messages.
 
-## Safety considerations
+## Safety and privacy
+
+### Safe operation
 
 - **Only run this on your own account and your own conversations.** Unsending is
   effectively irreversible.
@@ -119,7 +167,20 @@ speed. Lowering them speeds things up but increases the chance of missed message
 - Moving too fast can trigger Instagram rate limiting; keep the default delays
   unless you have a reason to change them.
 
-## Known limitations
+### Keep your session private
+
+The `instagram_session/` directory is a full Chromium user-data profile. It contains
+your **logged-in Instagram session, cookies, and login data**. Anyone who obtains it
+can access your account.
+
+- **Never commit `instagram_session/` to Git.** It is excluded in
+  [`.gitignore`](.gitignore) — do not override that.
+- **Never share, upload, back up publicly, or paste the contents** of this
+  directory anywhere.
+- If you ever suspect it has been exposed, log out of Instagram (which invalidates
+  the session) and delete the directory.
+
+## Limitations
 
 - **Instagram's UI/DOM changes over time.** This tool relies on the current
   structure and behavior of Instagram's web interface (hover menus, button labels,
@@ -138,18 +199,28 @@ speed. Lowering them speeds things up but increases the chance of missed message
 - **Virtualized message list.** Instagram only renders messages near the viewport,
   so the script works by scrolling; extremely long histories take time.
 
-## Privacy: keep your session private
+## Project structure
 
-The `instagram_session/` directory is a full Chromium user-data profile. It contains
-your **logged-in Instagram session, cookies, and login data**. Anyone who obtains it
-can access your account.
+```
+InstagramUnsend/
+├── unsend.py            # The automation script (entry point)
+├── requirements.txt     # Python dependencies (Playwright)
+├── README.md            # This file
+├── LICENSE              # MIT License
+├── .gitignore           # Excludes the session profile and other local files
+└── instagram_session/   # Local Chromium profile — git-ignored, never committed
+```
 
-- **Never commit `instagram_session/` to Git.** It is excluded in
-  [`.gitignore`](.gitignore) — do not override that.
-- **Never share, upload, back up publicly, or paste the contents** of this
-  directory anywhere.
-- If you ever suspect it has been exposed, log out of Instagram (which invalidates
-  the session) and delete the directory.
+## Future improvements
+
+Possible directions, none currently implemented:
+
+- Language-independent element locators so the tool is not limited to the English UI.
+- Configuration via command-line flags or environment variables instead of editing
+  constants in the source.
+- Optional verbose/debug logging to make failures easier to diagnose.
+- Light refactor of the script into smaller functions to improve readability and
+  testability, without changing the automation behavior.
 
 ## License
 
