@@ -19,6 +19,8 @@ Instagram itself confirms are yours (i.e. messages that expose an **Unsend** opt
 > conversations you own. Automating Instagram may be contrary to Instagram's Terms
 > of Use — use at your own risk. See [Safety and privacy](#safety-and-privacy).
 
+![InstagramUnsend workflow](docs/instagram-unsend-workflow.png)
+
 <!--
 Demo (optional): add a screenshot or terminal GIF here once available, e.g.
 ![Demo](docs/demo.gif)
