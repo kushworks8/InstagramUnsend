@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Instagram Unsend — a human-supervised Playwright tool for bulk-unsending your own Instagram DMs">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0D11"/>
+      <stop offset="1" stop-color="#0E141C"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5AA2FF"/>
+      <stop offset="0.55" stop-color="#2FD6A6"/>
+      <stop offset="1" stop-color="#2FD6A6"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF7A45"/>
+      <stop offset="1" stop-color="#FF9A6E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- panel -->
+  <rect x="0" y="0" width="1200" height="340" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="338" rx="19" fill="none" stroke="#1B2430" stroke-width="2"/>
+
+  <!-- faint dotted grid -->
+  <g fill="#151C26">
+    <circle cx="740" cy="70" r="2"/><circle cx="800" cy="70" r="2"/><circle cx="860" cy="70" r="2"/><circle cx="920" cy="70" r="2"/><circle cx="980" cy="70" r="2"/><circle cx="1040" cy="70" r="2"/><circle cx="1100" cy="70" r="2"/>
+    <circle cx="740" cy="130" r="2"/><circle cx="800" cy="130" r="2"/><circle cx="860" cy="130" r="2"/><circle cx="920" cy="130" r="2"/><circle cx="980" cy="130" r="2"/><circle cx="1040" cy="130" r="2"/><circle cx="1100" cy="130" r="2"/>
+    <circle cx="740" cy="190" r="2"/><circle cx="800" cy="190" r="2"/><circle cx="860" cy="190" r="2"/><circle cx="920" cy="190" r="2"/><circle cx="980" cy="190" r="2"/><circle cx="1040" cy="190" r="2"/><circle cx="1100" cy="190" r="2"/>
+    <circle cx="740" cy="250" r="2"/><circle cx="800" cy="250" r="2"/><circle cx="860" cy="250" r="2"/><circle cx="920" cy="250" r="2"/><circle cx="980" cy="250" r="2"/><circle cx="1040" cy="250" r="2"/><circle cx="1100" cy="250" r="2"/>
+  </g>
+
+  <!-- left accent bar -->
+  <rect x="64" y="96" width="4" height="148" rx="2" fill="url(#title)"/>
+
+  <!-- eyebrow -->
+  <text x="88" y="92" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="16" letter-spacing="3" fill="#5AA2FF">PYTHON · PLAYWRIGHT · CHROMIUM</text>
+
+  <!-- title -->
+  <text x="86" y="168" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" fill="url(#title)">Instagram Unsend</text>
+
+  <!-- subtitle -->
+  <text x="88" y="212" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="22" fill="#C7D2DE">A human-supervised Playwright tool for bulk-unsending</text>
+  <text x="88" y="242" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="22" fill="#C7D2DE">your <tspan fill="#2FD6A6" font-weight="600">own</tspan> Instagram DMs — one conversation, on your terms.</text>
+
+  <!-- tag chips -->
+  <g font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="14">
+    <rect x="88" y="270" width="150" height="30" rx="15" fill="#101822" stroke="#22303F"/>
+    <text x="106" y="290" fill="#8FB6EA">no credentials in code</text>
+    <rect x="250" y="270" width="168" height="30" rx="15" fill="#101822" stroke="#22303F"/>
+    <text x="268" y="290" fill="#7FE0C4">ownership-verified</text>
+    <rect x="430" y="270" width="132" height="30" rx="15" fill="#101822" stroke="#22303F"/>
+    <text x="448" y="290" fill="#FFB08A">Ctrl+C stop</text>
+  </g>
+
+  <!-- right: chat bubbles motif (outgoing, one being unsent) -->
+  <g>
+    <!-- incoming (left, muted) -->
+    <rect x="770" y="96" width="150" height="40" rx="18" fill="#131A24" stroke="#20303F"/>
+    <!-- outgoing (right, accent) -->
+    <rect x="980" y="150" width="150" height="40" rx="18" fill="#12352B" stroke="#2FD6A6"/>
+    <rect x="800" y="204" width="150" height="40" rx="18" fill="#122436" stroke="#5AA2FF"/>
+    <!-- outgoing being unsent (dashed, coral) -->
+    <rect x="980" y="258" width="150" height="40" rx="18" fill="none" stroke="url(#coral)" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="1000" y="283" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#FF9A6E">unsending…</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 486" width="760" height="486" role="img" aria-label="A real run of unsend.py in the terminal">
+  <defs>
+    <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0D1117"/>
+      <stop offset="1" stop-color="#0A0E14"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="759" height="485" rx="12" fill="url(#tbg)" stroke="#1E2733"/>
+
+  <!-- title bar -->
+  <rect x="1" y="1" width="758" height="40" rx="12" fill="#11161E"/>
+  <rect x="1" y="28" width="758" height="13" fill="#11161E"/>
+  <circle cx="26" cy="21" r="6" fill="#FF7A45"/>
+  <circle cx="48" cy="21" r="6" fill="#F0C14B"/>
+  <circle cx="70" cy="21" r="6" fill="#2FD6A6"/>
+  <text x="380" y="26" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace" font-size="13" fill="#6E7A8A">python unsend.py</text>
+
+  <!-- body -->
+  <g font-family="ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace" font-size="14">
+    <text x="20" y="74"  fill="#8B98A8">$ <tspan fill="#5AA2FF">python</tspan> unsend.py</text>
+    <text x="20" y="102" fill="#5A6675">====================================</text>
+    <text x="20" y="122" fill="#E6EDF3"> INSTAGRAM DM UNSEND</text>
+    <text x="20" y="142" fill="#E6EDF3"> SMART SCROLL MODE</text>
+    <text x="20" y="162" fill="#5A6675">====================================</text>
+    <text x="20" y="190" fill="#C7D2DE">Open the correct Instagram DM.</text>
+    <text x="20" y="210" fill="#8B98A8">When the conversation is open, press ENTER...</text>
+    <text x="20" y="238" fill="#C7D2DE">Maximum messages: <tspan fill="#5AA2FF">300</tspan></text>
+    <text x="20" y="258" fill="#C7D2DE">Delay: <tspan fill="#5AA2FF">1.0s</tspan></text>
+    <text x="20" y="278" fill="#FF7A45">Ctrl+C = emergency stop</text>
+    <text x="20" y="306" fill="#8B98A8">Press ENTER to START...</text>
+    <text x="20" y="330" fill="#C7D2DE">Unsend 1/300...</text>
+    <text x="20" y="350" fill="#2FD6A6">✓ 1/300</text>
+    <text x="20" y="370" fill="#C7D2DE">Unsend 2/300...</text>
+    <text x="20" y="390" fill="#2FD6A6">✓ 2/300</text>
+    <text x="20" y="410" fill="#8B98A8">No outgoing message visible — scroll 1/80</text>
+    <text x="20" y="430" fill="#5AA2FF">↳ BOOST upward scroll</text>
+    <text x="20" y="450" fill="#C7D2DE">Unsend 3/300...</text>
+    <text x="20" y="470" fill="#2FD6A6">✓ 3/300<tspan fill="#2FD6A6"> ▋</tspan></text>
+  </g>
+</svg>
