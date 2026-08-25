@@ -50,15 +50,42 @@
     <text x="448" y="290" fill="#FFB08A">Ctrl+C stop</text>
   </g>
 
-  <!-- right: chat bubbles motif (outgoing, one being unsent) -->
-  <g>
-    <!-- incoming (left, muted) -->
-    <rect x="770" y="96" width="150" height="40" rx="18" fill="#131A24" stroke="#20303F"/>
-    <!-- outgoing (right, accent) -->
-    <rect x="980" y="150" width="150" height="40" rx="18" fill="#12352B" stroke="#2FD6A6"/>
-    <rect x="800" y="204" width="150" height="40" rx="18" fill="#122436" stroke="#5AA2FF"/>
-    <!-- outgoing being unsent (dashed, coral) -->
-    <rect x="980" y="258" width="150" height="40" rx="18" fill="none" stroke="url(#coral)" stroke-width="2" stroke-dasharray="6 6"/>
-    <text x="1000" y="283" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#FF9A6E">unsending…</text>
+  <!-- right: workflow abstraction — DM bubble > scan > unsend > confirmed -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- connectors (subtle, drawn under the cards) -->
+    <path d="M812 140 C 846 150, 850 156, 858 164" stroke="#26374B" stroke-width="2"/>
+    <path d="M866 214 C 838 226, 826 230, 812 240" stroke="#26374B" stroke-width="2"/>
+    <path d="M918 262 C 966 262, 992 262, 1010 261" stroke="#2A4A40" stroke-width="2" stroke-dasharray="1 7"/>
+
+    <!-- 1) incoming DM bubble (blue) with tail -->
+    <path d="M732 138 l-10 12 l16 -3 z" fill="#101826" stroke="none"/>
+    <rect x="724" y="96" width="158" height="44" rx="15" fill="#101826" stroke="#25384E" stroke-width="1.5"/>
+    <circle cx="748" cy="118" r="6" fill="#5AA2FF"/>
+    <rect x="766" y="109" width="88" height="4" rx="2" fill="#2C3E54" stroke="none"/>
+    <rect x="766" y="121" width="56" height="4" rx="2" fill="#22303F" stroke="none"/>
+
+    <!-- 2) scanned / detected bubble (teal) + magnifier -->
+    <rect x="814" y="167" width="168" height="46" rx="15" fill="#0E211C" stroke="#2FD6A6" stroke-width="1.5"/>
+    <circle cx="838" cy="190" r="6" fill="#2FD6A6"/>
+    <rect x="856" y="181" width="86" height="4" rx="2" fill="#2FD6A6" fill-opacity="0.55" stroke="none"/>
+    <rect x="856" y="193" width="52" height="4" rx="2" fill="#1E5A4A" stroke="none"/>
+    <g stroke="#2FD6A6" stroke-width="2">
+      <circle cx="1008" cy="188" r="10"/>
+      <path d="M1015 195 l8 8"/>
+    </g>
+
+    <!-- 3) message being unsent (coral, dashed) — dissolving to the right -->
+    <rect x="760" y="238" width="158" height="44" rx="15" stroke="url(#coral)" stroke-width="2" stroke-dasharray="7 7"/>
+    <circle cx="784" cy="260" r="6" stroke="#FF7A45" stroke-width="1.5"/>
+    <g fill="#FF7A45" stroke="none">
+      <circle cx="812" cy="256" r="3" fill-opacity="0.9"/>
+      <circle cx="828" cy="262" r="2.2" fill-opacity="0.6"/>
+      <circle cx="842" cy="267" r="1.6" fill-opacity="0.35"/>
+    </g>
+
+    <!-- 4) confirmed (teal check badge) -->
+    <circle cx="1032" cy="260" r="17" fill="#0E211C" stroke="#2FD6A6" stroke-width="2"/>
+    <path d="M1024 260 l5 6 l11 -13" stroke="#2FD6A6" stroke-width="2.5"/>
   </g>
 </svg>
